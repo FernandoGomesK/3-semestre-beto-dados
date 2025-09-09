@@ -1,43 +1,54 @@
 import pandas as pd
+import concurrent.futures
 import requests 
 import time
 import matplotlib.pyplot as plt
 
 start_time = time.time()
 
-api_url = "https://pokeapi.co/api/v2/pokemon?limit=10"
+api_url = "https://pokeapi.co/api/v2/pokemon?limit=500"
 
 pokemon_data = []
 
+
+def fetch_pokemon_details(url):
+    try:
+        response = requests.get(url, timeout = 10)
+        response.raise_for_status()
+        return response.json()  
+    except requests.exceptions.RequestException as e:
+        print(f"Error fetching data from {url}: {e}")
+        return None
 try:
     print("Fetching data from the API...")
     response = requests.get(api_url)
-    response.raise_for_status()
-    
+    response.raise_for_status() 
     pokemon_list = response.json()['results']
     print(f"Total Pokémon fetched: {len(pokemon_list)}")
     
-    for pokemon in pokemon_list:
-        details_url = pokemon['url']
-        details_response = requests.get(details_url)
-        details_response.raise_for_status()
+    pokemon_urls = [p['url'] for p in pokemon_list]
+    
+    pokemon_data = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=20) as executor:
+        results = executor.map(fetch_pokemon_details, pokemon_urls)
         
-        details_data = details_response.json()
-        pokemon_entry = {
-            'name': details_data['name'],
-            'type 1': details_data['types'][0]['type']['name'],
-            'hp': details_data['stats'][0]['base_stat'],
-            'attack': details_data['stats'][1]['base_stat'],
-            'defense': details_data['stats'][2]['base_stat'],
-            'speed': details_data['stats'][5]['base_stat'],
-        }
-        if len(details_data['types']) > 1:
-            pokemon_entry['type 2'] = details_data['types'][1]['type']['name']
-        else:
-            pokemon_entry['type 2'] = None
-            
-        pokemon_data.append(pokemon_entry)
-        
+        for details_data in results:
+            if details_data:
+                pokemon_entry = {
+                    'name': details_data['name'],
+                    'type 1': details_data['types'][0]['type']['name'],
+                    'hp': details_data['stats'][0]['base_stat'],
+                    'attack': details_data['stats'][1]['base_stat'],
+                    'defense': details_data['stats'][2]['base_stat'],
+                    'speed': details_data['stats'][5]['base_stat'],
+                }
+                if len(details_data['types']) > 1:
+                    pokemon_entry['type 2'] = details_data['types'][1]['type']['name']
+                else:
+                    pokemon_entry['type 2'] = None
+                    
+                pokemon_data.append(pokemon_entry)
+                
 except requests.exceptions.RequestException as e:
     print(f"An error occurred while fetching data: {e}")
     exit()
