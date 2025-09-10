@@ -62,9 +62,34 @@ print(stats)
 all_types = pd.concat([df['type 1'], df['type 2']]).dropna()
 type_counts = all_types.value_counts()
 
+type_colors = {
+    'normal': 'lightgray',
+    'fire': 'orangered',
+    'water': 'cornflowerblue',
+    'grass': 'mediumseagreen',
+    'electric': 'gold',
+    'ice': 'skyblue',
+    'fighting': 'indianred',
+    'poison': 'mediumpurple',
+    'ground': 'peru',
+    'flying': 'lightskyblue',
+    'psychic': 'orchid',
+    'bug': 'olivedrab',
+    'rock': 'sienna',
+    'ghost': 'darkslateblue',
+    'dragon': 'steelblue',
+    'steel': 'darkgray',
+    'dark': 'dimgray',
+    'fairy': 'pink'
+}
+
+type_names = type_counts.index
+
+colors_list = [type_colors[type_name] for type_name in type_names]
+
 plt.figure(figsize=(12, 6))
-type_counts.plot(kind='bar', color='red')
-plt.title('Count of Each Pokémon Type')
+type_counts.plot(kind='bar', color = colors_list)
+plt.title('Count of Each Pokémon Type') 
 plt.xlabel('Type')
 plt.ylabel('number of pokemon')
 plt.xticks(rotation=45)
