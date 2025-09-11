@@ -58,8 +58,13 @@ except requests.exceptions.RequestException as e:
     print(50 * "-")
     exit()
     
+df_new = pd.DataFrame(pokemon_data)
+
 if os.path.exists('pokemon_data.csv'):
-    df = pd.read_csv('pokemon_data.csv')
+    df_existing = pd.read_csv('pokemon_data.csv')
+    
+    df = pd.concat([df_existing, df_new]).drop_duplicates(subset=['name']).reset_index(drop=True)
+    
     print("Loaded data from existing CSV file.")
 else:
     print("CSV file not found. Creating new DataFrame from API data.")

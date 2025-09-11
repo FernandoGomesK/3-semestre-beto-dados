@@ -1,3 +1,21 @@
 name,type 1,type 2,hp,height,weight
 bulbasaur,grass,poison,45,7,69
 ivysaur,grass,poison,60,10,130
+venusaur,grass,poison,80,20,1000
+charmander,fire,,39,6,85
+charmeleon,fire,,58,11,190
+charizard,fire,flying,78,17,905
+squirtle,water,,44,5,90
+wartortle,water,,59,10,225
+blastoise,water,,79,16,855
+caterpie,bug,,45,3,29
+metapod,bug,,50,7,99
+butterfree,bug,flying,60,11,320
+weedle,bug,poison,40,3,32
+kakuna,bug,poison,45,6,100
+beedrill,bug,poison,65,10,295
+pidgey,normal,flying,40,3,18
+pidgeotto,normal,flying,63,11,300
+pidgeot,normal,flying,83,15,395
+rattata,normal,,30,3,35
+raticate,normal,,55,7,185
