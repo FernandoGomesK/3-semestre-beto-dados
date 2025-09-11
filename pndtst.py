@@ -1,10 +1,11 @@
 import pandas as pd
 import requests
 import concurrent.futures
+import os
+import graph_functions as gfunc
 
-api_url = "https://pokeapi.co/api/v2/pokemon?limit=2"
+api_url = "https://pokeapi.co/api/v2/pokemon?limit=20"
 
-# the error on the url is on porpose to test the error handling
 
 def fetch_pokemon_details(url):
     try:
@@ -31,7 +32,7 @@ try:
             if details_data:
                 pokemon_entry = {
                     'name': details_data['name'],
-                    'type 1 ': details_data['types'][0]['type']['name'],
+                    'type 1': details_data['types'][0]['type']['name'],
                     
                 }
                 if len(details_data['types']) > 1:
@@ -39,8 +40,8 @@ try:
                 else:
                     pokemon_entry['type 2'] = None
                     
-                pokemon_entry['hp'] = details_data['stats'][0]['base_stat'],
-                pokemon_entry['height'] = details_data['height'],
+                pokemon_entry['hp'] = details_data['stats'][0]['base_stat']
+                pokemon_entry['height'] = details_data['height']
                 pokemon_entry['weight'] = details_data['weight']
                     
                 pokemon_data.append(pokemon_entry)
@@ -57,13 +58,20 @@ except requests.exceptions.RequestException as e:
     print(50 * "-")
     exit()
     
-
-df = pd.DataFrame(pokemon_data) 
+if os.path.exists('pokemon_data.csv'):
+    df = pd.read_csv('pokemon_data.csv')
+    print("Loaded data from existing CSV file.")
+else:
+    print("CSV file not found. Creating new DataFrame from API data.")
+    df = pd.DataFrame(pokemon_data) 
 
 print("\nDataFrame Info:")
 stats = df[['hp', 'height', 'weight']].describe()
 print(stats)
 
-all_types = pd.concat([df['type 1'], df['type 2']]).dropna()
-type_counts = all_types.value_counts()
+gfunc.type_count(df)
+gfunc.height_check(df)
+
+
+df.to_csv('pokemon_data.csv', index=False)
 
