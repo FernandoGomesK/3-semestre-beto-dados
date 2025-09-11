@@ -1,0 +1,9 @@
+Pandas:used to organize the data
+
+MatPLotLib: used to make the graphs and csv
+
+Concurrent.futures: Used to execute asynchronous calling 
+
+Requests: Use to make http raquests to the web api
+
+os: used to check if the .csv file exists befote crating the dataframe
