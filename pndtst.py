@@ -3,10 +3,11 @@ import requests
 import concurrent.futures
 import os
 import graph_functions as gfunc
+import time
 
-api_url = "https://pokeapi.co/api/v2/pokemon?limit=20"
+api_url = "https://pokeapi.co/api/v2/pokemon?limit=800"
 
-
+program_start_time = time.time()
 def fetch_pokemon_details(url):
     try:
         response = requests.get(url, timeout = 10)
@@ -62,8 +63,8 @@ df_new = pd.DataFrame(pokemon_data)
 
 if os.path.exists('pokemon_data.csv'):
     df_existing = pd.read_csv('pokemon_data.csv')
-    
-    df = pd.concat([df_existing, df_new]).drop_duplicates(subset=['name']).reset_index(drop=True)
+
+    df = pd.concat([df_existing, df_new]).drop_duplicates(subset=['name'], keep='last').reset_index(drop=True)
     
     print("Loaded data from existing CSV file.")
 else:
@@ -77,6 +78,13 @@ print(stats)
 gfunc.type_count(df)
 gfunc.height_check(df)
 
-
+savigng_start_time = time.time()
 df.to_csv('pokemon_data.csv', index=False)
+savigng_end_time = time.time()
+saving_time = savigng_end_time - savigng_start_time
+print(f"\nData saved to 'pokemon_data.csv' in {saving_time:.2f} seconds.")
+
+program_end_time = time.time()
+execution_time = program_end_time - program_start_time
+print(f"\nProgram executed in {execution_time:.2f} seconds.")
 
