@@ -1,9 +1,11 @@
-Pandas:used to organize the data
+Pandas: Used to organize and manipulate data in a tabular format (DataFrames). It also handles reading from and writing to CSV files.
 
-MatPLotLib: used to make the graphs and csv
+Matplotlib: Used to create static, animated, and interactive visualizations, such as bar charts and scatter plots.
 
-Concurrent.futures: Used to execute asynchronous calling 
+Concurrent.futures: Used to manage a pool of threads or processes to execute tasks concurrently, making I/O-bound operations like API calls much faster.
 
-Requests: Use to make http raquests to the web api
+Requests: Used to send HTTP requests to web APIs and handle the responses.
 
-os: used to check if the .csv file exists befote crating the dataframe
+os: Used to interact with the operating system, in this case, to check for the existence of a file.
+
+Time: Used to measure the duration of a code block's execution.
